@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#fff;
+      font-family:Arial, sans-serif;
+    }
+    .container{
+      text-align:center;
+    }
+    .time{
+      font-size:50px;
+      font-weight:bold;
+      border:3px solid #bbb;   /* halka grey border */
+      border-radius:50%;
+      width:240px;   /* circle aur bada */
+      height:240px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 50px;   /* buttons neeche gaye */
+      color:#333;    /* time thoda light black */
+    }
+    .main-btn{
+      background:#007bff;
+      color:#fff;
+      border:none;
+      border-radius:50%;
+      width:75px;
+      height:75px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    .reset{
+      margin-top:25px;
+      background:#f1f1f1;
+      border:none;
+      border-radius:20px;
+      padding:12px 30px;
+      color:#333;
+      font-size:17px;
+      font-weight:500;
+      cursor:pointer;
+    }
+    .reset:active,.main-btn:active{
+      transform:translateY(1px)
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="time" id="display">00:00</div>
+    <button class="main-btn" id="startStop">Start</button>
+    <div><button class="reset" id="reset">Reset</button></div>
+  </div>
+
+  <script>
+    let timer=null;
+    let seconds=0;
+    let running=false;
+
+    function updateDisplay(){
+      let mins=Math.floor(seconds/60);
+      let secs=seconds%60;
+      document.getElementById('display').textContent=
+        String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+    }
+
+    document.getElementById('startStop').onclick=function(){
+      if(!running){
+        running=true;
+        this.textContent="Stop";
+        timer=setInterval(()=>{
+          seconds++;
+          updateDisplay();
+        },1000);
+      }else{
+        running=false;
+        this.textContent="Start";
+        clearInterval(timer);
+      }
+    }
+
+    document.getElementById('reset').onclick=function(){
+      running=false;
+      clearInterval(timer);
+      seconds=0;
+      updateDisplay();
+      document.getElementById('startStop').textContent="Start";
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
